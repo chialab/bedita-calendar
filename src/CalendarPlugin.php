@@ -35,7 +35,11 @@ class CalendarPlugin extends BasePlugin
                 $table->getEventManager()
                     ->on(
                         'Model.beforeFind',
-                        fn(EventInterface $event, SelectQuery $query, ArrayObject $options, bool $primary): SelectQuery => $primary ? $query->find('closingDays') : $query,
+                        function (EventInterface $event, SelectQuery $query, ArrayObject $options, bool $primary): void {
+                            if ($primary) {
+                                $query->find('closingDays');
+                            }
+                        },
                     );
             });
     }
